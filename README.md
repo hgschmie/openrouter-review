@@ -23,6 +23,9 @@ See [CLI installation, configuration, and build instructions](docs/cli.md).
 
 ## Usage
 
+For this repository's member and label-gated review pipeline, see
+[repository code review](docs/repository-code-review.md).
+
 Store your OpenRouter key as the repository secret `OPENROUTER_API_KEY`. Use the release tag shown below, or pin the action to a commit SHA.
 
 ```yaml
