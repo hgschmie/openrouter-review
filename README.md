@@ -44,7 +44,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: hgschmie/openrouter-review@v1.2.1
+      - uses: hgschmie/openrouter-review@v1.3.0
         with:
           api-key: ${{ secrets.OPENROUTER_API_KEY }}
           model: deepseek/deepseek-v4-flash

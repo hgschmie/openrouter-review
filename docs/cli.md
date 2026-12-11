@@ -7,10 +7,11 @@ require GitHub authentication. Git must be installed.
 
 ## Installation and builds
 
-The CLI is a single Bun-compiled executable for each OS/architecture. The CI
-workflow builds and tests native executables on Linux, macOS, and Windows and
-uploads archives with SHA-256 checksums. These are CI artifacts until a maintainer
-attaches them to a GitHub release; this change does not publish a release.
+Download the CLI archive for your OS and architecture from the
+[GitHub release](https://github.com/hgschmie/openrouter-review/releases/tag/v1.3.0).
+Each archive contains a single Bun-compiled executable and has a matching
+`.sha256` checksum file. The CI workflow builds and tests native executables on
+Linux, macOS, and Windows before they are attached to the release.
 
 Extract the appropriate archive and put `or-review` (or `or-review.exe`) on your
 `PATH`. For example, on macOS/Linux:

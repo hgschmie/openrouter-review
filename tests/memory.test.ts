@@ -3,6 +3,27 @@ import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
+test('long wildcard filters compile within bounded time and memory', { timeout: 15_000 }, async () => {
+  // GHSA-cf2h-pxjq-68xw: mergeRows was quadratic for long wildcard paths,
+  // including a single row; a brace prefix multiplies the affected rows.
+  const script = `
+    import assert from 'node:assert/strict';
+    import { filterDiff } from './src/diff.ts';
+    import { patch } from './tests/helpers.ts';
+    const tail = Array(32_000).fill('*').join('/');
+    const diff = patch('src/main.ts');
+    for (const pattern of [tail, '{alpha,beta,gamma,delta}/' + tail]) {
+      assert.equal(filterDiff(diff, [pattern], []), '');
+      assert.equal(filterDiff(diff, [], [pattern]), diff);
+    }
+  `;
+  await promisify(execFile)(
+    process.execPath,
+    ['--max-old-space-size=128', '--input-type=module', '--eval', script],
+    { timeout: 10_000 },
+  );
+});
+
 test('a large diff fails cleanly with a 64 MiB JS heap', { timeout: 30_000 }, async () => {
   const script = `
     import { runReview } from './src/review.ts';
